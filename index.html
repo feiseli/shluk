@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shluk · Offline comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#102823;color:#fff7e4;font:17px/1.5 system-ui}
+main{max-width:940px;margin:auto;padding:32px 5%}
+header,section,article,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #496057;padding-bottom:20px}
+strong{font:italic bold 38px Georgia;color:#ffbd62}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #688579;border-radius:24px;padding:7px 18px}
+button[aria-pressed=true]{background:#ffbd62;color:#102823;border-color:#ffbd62}
+section{margin:42px 0 32px;flex-wrap:wrap}
+h1{font:normal clamp(42px,6vw,64px) Georgia;margin:6px 0}
+small{color:#bcd3c8;letter-spacing:.08em}
+article{padding:17px 22px;background:#1b3932;border-radius:12px;margin:9px 0;font-size:20px}
+article:first-child{background:#f9efd7;color:#102823}
+article span{flex:1}
+b{font-size:25px;font-variant-numeric:tabular-nums}
+p{color:#bcd3c8;margin-top:26px}
+</style>
+<main>
+<header><strong>Shluk</strong><button id="language">עברית</button></header>
+<section>
+<div><small id="label"></small><h1 id="title"></h1></div>
+<nav><button data-ml="500"></button><button data-ml="700"></button></nav>
+</section>
+<div id="offers" aria-live="polite"></div>
+<p id="note"></p>
+</main>
+<script src="sample.js"></script>
+<script src="compare.js"></script>
+<script>
+const el = id => document.getElementById(id)
+let hebrew = false
+let size = 700
+function render() {
+  document.documentElement.dir = hebrew ? 'rtl' : 'ltr'
+  document.documentElement.lang = hebrew ? 'he' : 'en'
+  el('language').textContent = hebrew ? 'English' : 'עברית'
+  el('label').textContent = hebrew ? 'השוואת מחירים  /  הדגמה' : 'PRICE COMPARISON  /  OFFLINE DEMO'
+  el('title').textContent = hebrew ? 'חוף 8' : 'Coast No. 8'
+  el('note').textContent = hebrew ? 'כל הנתונים בדוגמה בדויים. המחירים אינם כוללים משלוח.' :
+    'Fictional shops and prices. Shipping excluded.'
+  for (const button of document.querySelectorAll('[data-ml]')) {
+    const ml = Number(button.dataset.ml)
+    button.textContent = ml + (hebrew ? ' מ״ל' : ' ml')
+    button.setAttribute('aria-pressed', String(ml === size))
+    button.onclick = () => { size = ml; render() }
+  }
+  el('offers').replaceChildren(...comparison.rank(listings, 'coast-8', size).map((offer, i) => {
+    const row = document.createElement('article')
+    const shop = document.createElement('span')
+    shop.textContent = offer.shop
+    const price = document.createElement('b')
+    price.dir = 'ltr'
+    price.textContent = '₪' + (offer.agorot / 100).toFixed(2)
+    row.append(String(i + 1).padStart(2, '0'), shop, price)
+    return row
+  }))
+}
+el('language').onclick = () => { hebrew = !hebrew; render() }
+render()
+</script>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="315" viewBox="0 0 960 315" role="img" aria-label="The cheapest shop changes from Pier at 500 ml to Cove at 700 ml">
+<rect width="960" height="315" rx="16" fill="#102823"/>
+<g font-family="Arial,sans-serif" fill="#f9efd7">
+<text x="38" y="57" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="38" fill="#ffbd62">Shluk</text>
+<text x="920" y="52" text-anchor="end" font-size="16" letter-spacing="2">COAST NO. 8   /   SAMPLE DATA</text>
+<path stroke="#496057" d="M38 80H922M480 107V282"/>
+<g font-size="20" fill="#bcd3c8"><text x="40" y="126">500 ml</text><text x="518" y="126">700 ml</text></g>
+<path fill="#ffbd62" d="M40 145h402v48H40zM518 145h402v48H518z"/>
+<g font-size="23">
+<g fill="#102823" font-weight="bold"><text x="54" y="177">Pier</text><text x="532" y="177">Cove</text>
+<g text-anchor="end"><text x="428" y="177">₪89.00</text><text x="906" y="177">₪119.90</text></g></g>
+<text x="54" y="230">Cove</text><text x="532" y="230">Reef</text>
+<text x="54" y="274">Reef</text><text x="532" y="274">Pier</text>
+<g text-anchor="end"><text x="428" y="230">₪94.00</text><text x="906" y="230">₪125.00</text>
+<text x="428" y="274">₪99.90</text><text x="906" y="274">₪139.00</text></g></g></g></svg>
